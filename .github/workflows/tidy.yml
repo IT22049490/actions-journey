@@ -1,13 +1,22 @@
-name: Best prctices
+
+name: Tidy
+
 on: push
+
+concurrency:
+  group: tidy-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  tidy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+
     steps:
-      - name: Checkot the code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: count files
-        run: 'echo "Total files: $(find . -type f | wc -l)"'
+      - name: Count files
+        run: echo "Total files: $(find . -type f | wc -l)"
+
 
