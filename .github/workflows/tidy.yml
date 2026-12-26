@@ -1,0 +1,13 @@
+name: Best prctices
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkot the code
+        uses: actions/checkout@v4
+
+      - name: count files
+        run: 'echo "Total files: $(find . -type f | wc -l)"'
+
