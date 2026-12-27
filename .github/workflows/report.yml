@@ -1,15 +1,20 @@
-name: Artifact
-on: push
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print the current date
-        run: date
+name: Build Report
 
-      - name: Upload report
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate build report
+        run: |
+          echo "Build report generated on $(date -u +%Y-%m-%d)" > report.txt
+
+      - name: Upload build report
         uses: actions/upload-artifact@v4
         with:
-           name: build-report
-           path: report.txt
-           retention-days: 5 
+          name: build-report
+          path: report.txt
+          retention-days: 5 
